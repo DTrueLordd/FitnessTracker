@@ -10,8 +10,9 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface WorkoutExerciseMapper {
     @Mapping(target = "exerciseId", source = "exercise.id")
-//    @Mapping(target = "workoutId", source = "workout.id")
-    public WorkoutExerciseDto toDto(WorkoutExercise workoutExercise);
+    @Mapping(target = "exerciseName", source = "exercise.name")
+    @Mapping(target = "muscles", source = "exercise.muscles")
+    WorkoutExerciseDto toDto(WorkoutExercise workoutExercise);
 
     List<WorkoutExerciseDto> toDtos(List<WorkoutExercise> workoutExercises);
 }

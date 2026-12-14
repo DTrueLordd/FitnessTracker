@@ -1,5 +1,6 @@
-package org.example.sport_app.Contoller;
+package org.example.sport_app.Controller;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.example.sport_app.DTO.Request.LoginRequest;
 import org.example.sport_app.DTO.Response.AuthResponse;
@@ -11,14 +12,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("api/v1/auth/")
+@RequestMapping("/api/v1/auth")
 @AllArgsConstructor
 public class AuthController {
 
     private final AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }
 }
+

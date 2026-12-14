@@ -6,6 +6,7 @@ import org.example.sport_app.Entity.User;
 import org.example.sport_app.Enum.UserRole;
 import org.example.sport_app.JWT.JwtUtils;
 import org.example.sport_app.Repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,11 +20,14 @@ public class AnonymousSessionService {
     private final UserRepository userRepository;
     private final JwtUtils jwtUtils;
 
+    @Value("${app.anonymous.lifetime-days:7}")
+    private long lifetimeDays;
+
     @Transactional
     public AnonymousSessionResponse createAnonymousSession() {
         User tempUser = User.builder()
                 .role(UserRole.ROLE_TEMP_USER)
-                .expiresAt(LocalDateTime.now().plusDays(7))
+                .expiresAt(LocalDateTime.now().plusDays(lifetimeDays))
                 .build();
 
         tempUser = userRepository.save(tempUser);
@@ -33,7 +37,7 @@ public class AnonymousSessionService {
         return new AnonymousSessionResponse(
                 token,
                 tempUser.getId().toString(),
-                "Session created. Save your work within 7 days!"
+                "Session created. Save your work within " + lifetimeDays + " days!"
         );
     }
 }

@@ -7,5 +7,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface WorkoutSetRepository extends JpaRepository<WorkoutSet, UUID> {
-    public Optional<WorkoutSet> findByWorkoutExerciseIdAndId(UUID workoutExercise_id, UUID id);
+    Optional<WorkoutSet> findByWorkoutExerciseIdAndId(UUID workoutExercise_id, UUID id);
+
+    Optional<WorkoutSet> findByIdAndWorkoutExerciseIdAndWorkoutExerciseWorkoutId(
+            UUID id,
+            UUID workoutExerciseId,
+            UUID workoutId
+    );
 }

@@ -34,6 +34,7 @@ public class User {
 
     private LocalDateTime expiresAt; // Для анонимных пользователей
 
+    @Builder.Default
     private boolean converted = false;
 
 
@@ -42,9 +43,11 @@ public class User {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        if (expiresAt == null) {
-            expiresAt = createdAt.plusDays(7); // Аноним живёт 7 дней
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+        if (role == UserRole.ROLE_TEMP_USER && expiresAt == null) {
+            expiresAt = createdAt.plusDays(7); // Аноним живёт 7 дней по умолчанию
         }
     }
 }

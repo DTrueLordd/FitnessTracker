@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class CleanupScheduler {
     private final UserRepository userRepository;
 
-    @Scheduled(cron = "* * 2 * * *")
+    @Scheduled(cron = "${app.anonymous.cleanup-cron:0 0 2 * * *}")
     @Transactional
     public void cleanupExpiredUsers() {
         int deletedCount = userRepository.deleteExpiredTempUsers(LocalDateTime.now());

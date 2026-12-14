@@ -19,10 +19,14 @@ public class JwtUtils {
     private final long userExpiration;
 
     public JwtUtils(
-            @Value("${app.jwt.secret:mySuperSecretKeyThatIsAtLeast256BitsLong!}") String secret,
-            @Value("120") long anonymousExpiration,
+            @Value("${app.jwt.secret}") String secret,
+            @Value("${app.jwt.anonymous-expiration:3600000}") long anonymousExpiration,
             @Value("${app.jwt.user-expiration:86400000}") long userExpiration) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 32) {
+            throw new IllegalArgumentException("app.jwt.secret must be at least 32 bytes for HS256");
+        }
+        this.key = Keys.hmacShaKeyFor(keyBytes);
         this.anonymousExpiration = anonymousExpiration;
         this.userExpiration = userExpiration;
     }

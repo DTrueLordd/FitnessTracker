@@ -1,14 +1,11 @@
 package org.example.sport_app.dbConfigs;
 
 import lombok.AllArgsConstructor;
-import org.example.sport_app.DTO.Request.WorkoutSetRequest;
 import org.example.sport_app.Entity.*;
+import org.example.sport_app.Enum.Muscle;
 import org.example.sport_app.Enum.UserRole;
 import org.example.sport_app.Repository.*;
-import org.example.sport_app.Service.WorkoutExerciseService;
-import org.example.sport_app.Service.WorkoutSetService;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -16,7 +13,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.Set;
 
 @AllArgsConstructor
 @Component
@@ -36,11 +33,16 @@ public class ExerciseSeeder implements CommandLineRunner {
             return;
         }
 
-        List<Exercise> exercises = List.of(
-                new Exercise("Bench Press"),
-                new Exercise("Deadlift"),
-                new Exercise("Squat")
-        );
+        Exercise benchEx = new Exercise("Bench Press");
+        benchEx.setMuscles(Set.of(Muscle.CHEST, Muscle.TRICEPS, Muscle.SHOULDERS));
+
+        Exercise deadliftEx = new Exercise("Deadlift");
+        deadliftEx.setMuscles(Set.of(Muscle.BACK, Muscle.LEGS));
+
+        Exercise squatEx = new Exercise("Squat");
+        squatEx.setMuscles(Set.of(Muscle.LEGS, Muscle.ABS));
+
+        List<Exercise> exercises = List.of(benchEx, deadliftEx, squatEx);
 
         exerciseRepository.saveAll(exercises);
 
@@ -50,7 +52,7 @@ public class ExerciseSeeder implements CommandLineRunner {
         user.setEmail("test@mail.ru");
         user.setPasswordHash(encoder.encode("12345"));
         user.setRole(UserRole.ROLE_TEMP_USER);
-        user.setExpiresAt(LocalDateTime.now());
+        user.setExpiresAt(LocalDateTime.now().plusDays(7));
 
         userRepository.save(user);
 

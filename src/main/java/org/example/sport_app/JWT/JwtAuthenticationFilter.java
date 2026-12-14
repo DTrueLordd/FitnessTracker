@@ -35,6 +35,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 UUID uuid = UUID.fromString(claims.getSubject());
                 String role = claims.get("role", String.class);
+                if (role == null || role.isBlank()) {
+                    SecurityContextHolder.clearContext();
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 Collection<? extends GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(role));
 
                 UserPrincipal userPrincipal = new UserPrincipal(uuid, authorities);
@@ -43,7 +48,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } catch (Exception e) {
-                logger.error("JWT validation failed: " + e.getMessage());
+                SecurityContextHolder.clearContext();
+                logger.warn("JWT validation failed: " + e.getMessage());
             }
         }
 
