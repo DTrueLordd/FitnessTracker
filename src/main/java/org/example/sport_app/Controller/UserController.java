@@ -1,5 +1,7 @@
 package org.example.sport_app.Controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.example.sport_app.DTO.Request.ConvertRequest;
@@ -19,10 +21,12 @@ import java.util.UUID;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/api/v1/user")
+@Tag(name = "User", description = "Управление аккаунтом и конвертация временного пользователя")
 public class UserController {
     private final UserService userService;
 
     @PostMapping("/convert")
+    @Operation(summary = "Конвертировать временного пользователя в постоянного", description = "Доступно только для ROLE_TEMP_USER. Сохраняет все тренировки и выдаёт новый JWT (ROLE_USER)")
     public ResponseEntity<Map<String, String>> convertToFullUser(
             @AuthenticationPrincipal UserPrincipal userPrincipal,
             @Valid @RequestBody ConvertRequest request) {

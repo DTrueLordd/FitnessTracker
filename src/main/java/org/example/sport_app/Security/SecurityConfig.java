@@ -53,6 +53,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/exercises/custom/**").hasAnyAuthority("ROLE_TEMP_USER", "ROLE_USER", "ROLE_ADMIN")
                         .requestMatchers("/api/v1/workouts/**").hasAnyAuthority("ROLE_TEMP_USER", "ROLE_USER", "ROLE_ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/v1/user/convert").hasAuthority("ROLE_TEMP_USER")
+                        .requestMatchers(HttpMethod.GET,
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
                         .requestMatchers(HttpMethod.GET, "/error").permitAll()
                         .anyRequest().authenticated()
                 )

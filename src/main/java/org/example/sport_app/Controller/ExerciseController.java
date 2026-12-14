@@ -1,5 +1,7 @@
 package org.example.sport_app.Controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.example.sport_app.DTO.Request.CustomExerciseRequest;
@@ -18,11 +20,13 @@ import java.util.UUID;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/api/v1/exercises")
+@Tag(name = "Exercises", description = "Справочник упражнений и кастомные упражнения пользователя")
 public class ExerciseController {
 
     private final ExerciseService exerciseService;
 
     @GetMapping
+    @Operation(summary = "Получить список упражнений", description = "Возвращает общие упражнения (и кастомные текущего пользователя, если авторизован)")
     public ResponseEntity<Page<ExerciseDto>> getAllExercises(
             @AuthenticationPrincipal UserPrincipal userPrincipal,
             @RequestParam(defaultValue = "0") int page,

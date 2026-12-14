@@ -1,5 +1,6 @@
 package org.example.sport_app.Controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.example.sport_app.DTO.Request.UpdateWorkoutRequest;
@@ -19,6 +20,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/workouts")
 @AllArgsConstructor
+@Tag(name = "Workouts", description = "Управление тренировками пользователя")
 public class WorkoutController {
 
     private final WorkoutService workoutService;
